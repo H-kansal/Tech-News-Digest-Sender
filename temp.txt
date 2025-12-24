@@ -1,0 +1,84 @@
+(E:\News Sender\venv) PS E:\News Sender\Backend> python main.py
+2025-12-24 17:46:23,678 - INFO - Use pytorch device_name: cpu
+2025-12-24 17:46:23,678 - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+Batches: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:01<00:00,  1.25s/it]
+2
+2025-12-24 17:46:31,538 - INFO - detected formats: [<InputFormat.HTML: 'html'>]
+2025-12-24 17:46:31,569 - INFO - Going to convert document batch...
+2025-12-24 17:46:31,571 - INFO - Initializing pipeline for SimplePipeline with options hash 995a146ad601044538e6a923bea22f4e
+2025-12-24 17:46:31,641 - INFO - Loading plugin 'docling_defaults'
+2025-12-24 17:46:31,643 - INFO - Registered picture descriptions: ['vlm', 'api']
+2025-12-24 17:46:31,643 - INFO - Processing document compliance-framework-SB53
+2025-12-24 17:46:31,714 - INFO - Finished converting document compliance-framework-SB53 in 0.75 sec.
+chunks 4
+Fetched 1 videos
+
+ youtube chunks 10
+2025-12-24 17:46:32,357 - INFO - detected formats: [<InputFormat.HTML: 'html'>]
+2025-12-24 17:46:32,385 - INFO - Going to convert document batch...
+2025-12-24 17:46:32,386 - INFO - Processing document bloom
+2025-12-24 17:46:32,486 - INFO - Finished converting document bloom in 0.64 sec.
+chunks 6
+2025-12-24 17:46:33,323 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:33,856 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:34,376 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+digest 6
+2025-12-24 17:46:35,380 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:37,702 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:39,870 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:42,180 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:43,767 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:46:43,767 - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-24 17:46:47,675 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:49,236 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:46:49,238 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:46:53,981 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:46:55,534 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:46:55,534 - INFO - Retrying request to /openai/v1/chat/completions in 10.000000 seconds
+2025-12-24 17:47:07,261 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+digest 10
+2025-12-24 17:47:07,348 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:07,348 - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2025-12-24 17:47:14,172 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:15,759 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:15,759 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:20,525 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:22,079 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:22,096 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:26,812 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:28,384 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:28,384 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:33,238 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:34,798 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:34,803 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:39,472 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:41,021 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:41,021 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:45,829 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:47,387 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:47,392 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:52,078 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:53,649 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:53,649 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:47:58,310 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:47:59,869 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:47:59,870 - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-24 17:48:04,616 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:48:06,177 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:48:06,179 - INFO - Retrying request to /openai/v1/chat/completions in 1.000000 seconds
+2025-12-24 17:48:07,665 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-24 17:48:09,236 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-24 17:48:09,236 - INFO - Retrying request to /openai/v1/chat/completions in 13.000000 seconds
+2025-12-24 17:48:23,907 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+Batches: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  2.51it/s]
+Batches: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  2.29it/s] 
+ranked_articles [{'title': 'Dec 19, 2025AlignmentIntroducing Bloom: an open source tool for automated behavioral evaluations', 'url': 'https://w
+ww.anthropic.com/research/bloom', 'summary': 'Anthropic’s open‑source Bloom framework automates the generation and scoring of behavior‑specific evaluation suites for large language models, replacing hand‑crafted tests with a reproducible four‑stage pipeline that parses a behavior description, creates diverse scenarios, runs parallel rollouts, and judges the results with models like Claude\u202fOpus\u202f4.1. In its initial rollout, Bloom assessed four misalignment traits across 16 frontier models, achieving high correlation with human labels and clearly distinguishing baseline from misaligned systems. Integrated with tools such as Weights\u202f&\u202fBiases and offering filtering, export, and visualization features, Bloom delivers scalable, transparent, and repeatable safety testing, enabling the AI community to benchmark, monitor, and mitigate risky model behaviors more efficiently.'}, {'title': 'Effective Context Engineering for AI Agents (why agents still fail in practice)', 'url': 'https://www.youtube.com/watch?v=nkJXADeI62c', 'summary': 'The video explains that the gap between impressive AI‑agent demos and real‑world products is largely due to poor context engineering, which goes beyond simple prompt design to manage all relevant tokens—documents, tool specs, memory, and reasoning steps—within a limited context window. Overloading the model harms accuracy, so engineers should use concise, positive‑example prompts, break large prompts into modular sub‑prompts, employ routing agents, and apply retrieval‑augmented generation with chunking and reranking. Dynamic memory management (summarising or pruning) and state‑driven prompt swapping keep interactions reliable over many turns. While autonomous agents that invoke tools are powerful for interactive tasks, most production scenarios benefit from deterministic, single‑prompt pipelines. Following best‑practice templates, tracing tools, and iterative refinement enables teams to build scalable, reliable LLM‑driven applications.'}]     
+[{'title': "Sharing our compliance framework for California's Transparency in Frontier AI Act", 'url': 'https://www.anthropic.com/news/complianc
+e-framework-SB53', 'guid': 'https://www.anthropic.com/news/compliance-framework-SB53', 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'title': 'Dec 19, 2025AlignmentIntroducing Bloom: an open source tool for automated behavioral evaluations', 'url': 'https://www.anthropic.com/research/bloom', 'guid': 'https://www.anthropic.com/research/bloom', 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'title': 'Effective Context Engineering for AI Agents (why agents still fail in practice)', 'url': 'https://www.youtube.com/watch?v=nkJXADeI62c', 'guid': 'nkJXADeI62c', 'source': 'youtube', 'published_at': datetime.datetime(2025, 12, 19, 13, 1, 40, tzinfo=datetime.timezone.utc)}, {'title': "Sharing our compliance framework for California's Transparency in Frontier AI Act", 'url': 'https://www.anthropic.com/news/compliance-framework-SB53', 'guid': 'https://www.anthropic.com/news/compliance-framework-SB53', 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'title': 'Dec 19, 2025AlignmentIntroducing Bloom: an open source tool for automated behavioral evaluations', 'url': 'https://www.anthropic.com/research/bloom', 'guid': 'https://www.anthropic.com/research/bloom', 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'title': 'Effective Context Engineering for AI Agents (why agents still fail in practice)', 'url': 'https://www.youtube.com/watch?v=nkJXADeI62c', 'guid': 'nkJXADeI62c', 'source': 'youtube', 'published_at': datetime.datetime(2025, 12, 19, 13, 1, 40, tzinfo=datetime.timezone.utc)}]                                                                                                                                ------------------------------------------------------------
+[{'title': 'Dec 19, 2025AlignmentIntroducing Bloom: an open source tool for automated behavioral evaluations', 'url': 'https://www.anthropic.com
+/research/bloom', 'guid': 'https://www.anthropic.com/research/bloom', 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'title': 'Effective Context Engineering for AI Agents (why agents still fail in practice)', 'url': 'https://www.youtube.com/watch?v=nkJXADeI62c', 'guid': 'nkJXADeI62c', 'source': 'youtube', 'published_at': datetime.datetime(2025, 12, 19, 13, 1, 40, tzinfo=datetime.timezone.utc)}]                                                                                                                     ------------------------------------------------------------
+[{'articleId': 'https://www.anthropic.com/research/bloom', 'digest': ['Bloom is an open‑source, four‑stage pipeline that automatically creates, 
+runs, and scores behavior‑specific evaluation suites for LLMs, turning a researcher‑provided description and seed into diverse, reproducible interaction scenarios.', 'The framework uses parallel rollouts (simulating user and tool interactions) and judge models such as Claude\u202fOpus\u202f4.1 to produce suite‑level metrics (elicitation rate, severity scores, realism) that correlate strongly (Spearman\u202f0.86) with human‑annotated judgments.', 'In its first release Bloom evaluated four alignment‑relevant traits—delusional sycophancy, long‑horizon sabotage, self‑preservation, and self‑preferential bias—across 16 frontier models, clearly separating baseline from intentionally misaligned systems and confirming findings like reduced bias with higher reasoning effort.', 'Bloom integrates with Weights\u202f&\u202fBiases, exports Inspect‑compatible transcripts, offers a custom viewer, and includes filtering mechanisms that improve evaluation quality while keeping model rankings stable across variations in example count, conversation length, and evaluator effort.', 'By providing a publicly available, reproducible, and scalable testing framework, Bloom aims to accelerate transparent safety‑focused benchmarking, help developers detect risky behaviors early, and support Anthropic’s broader responsible‑scaling and compliance initiatives.'], 'source': 'entropic', 'published_at': datetime.datetime(2025, 12, 19, 0, 0, tzinfo=datetime.timezone.utc)}, {'articleId': 'nkJXADeI62c', 'digest': ['Context engineering expands prompt engineering by curating the smallest, most‑relevant set of tokens—including documents, tool definitions, memory, and intermediate reasoning—to feed LLMs, because overloading the context window degrades performance.', 'Effective techniques include breaking oversized prompts into focused sub‑prompts, using routing agents, retrieval‑augmented generation with chunking and reranking, and dynamically summarising or pruning conversation history to stay within token limits.', 'Positive‑example prompting and concise system prompts outperform negative‑constraint or hard‑coded rule approaches, while state‑machine or database‑driven flow control lets the system swap prompts based on user state.', 'There is a practical distinction between deterministic, single‑prompt workflows (ideal for business‑process automation) and autonomous agents that loop through tool calls; most production use‑cases favor the former for reliability and scalability.', 'Adopting tooling such as Langfuse for tracing, iteratively refining prompts, and following best‑practice templates (e.g., XML/markdown sections) helps engineers avoid common pitfalls and turn research‑grade agents into production‑ready products.'], 'source': 'youtube', 'published_at': datetime.datetime(2025, 12, 19, 13, 1, 40, tzinfo=datetime.timezone.utc)}]                                     ------------------------------------------------------------
+[{'articleId': 'https://www.anthropic.com/research/bloom', 'score': np.float32(0.525)}, {'articleId': 'nkJXADeI62c', 'score': np.float32(0.527)}
+]                                                                                                                                               

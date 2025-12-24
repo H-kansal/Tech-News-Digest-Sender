@@ -1,0 +1,17 @@
+langchain
+python-dotenv
+langchain_community
+chromadb
+langchain_chroma
+langchain_core
+langchain_huggingface
+langchain_groq
+langgraph
+langchain
+feedparser 
+pydantic 
+docling
+youtube_transcript_api
+sqlalchemy
+sentence_transformers
+markdown
