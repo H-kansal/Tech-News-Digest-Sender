@@ -13,9 +13,9 @@ class AgentClass(TypedDict):
     digest_ranking:List[Any]
 
 class FinalDigestOutput(BaseModel):
-    summary: str = Field(
-        description="One concise paragraph summarizing the entire article or video."
-    )
     key_points: List[str] = Field(
         description="2–5 consolidated key takeaways."
+    )
+    summary: str = Field(
+        description="One concise paragraph summarizing the entire article or video."
     )

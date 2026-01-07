@@ -1,74 +1,46 @@
-from Db.connection import engine
-from Db.connection import Base
-from langgraph.graph import START,END,StateGraph
-from Helper.classes import AgentClass
-from Nodes.entropicNode import entropicNode
-from Nodes.youTubeNode import youTubeNode
-from Nodes.decesionNode import decesionNode
-from Nodes.digestNode import digestNode
-from Nodes.rankingNode import rankingNode
-from Nodes.emailNode import emailNode
+from fastapi import FastAPI
+from dotenv import load_dotenv
+import logging
+import os
 
-Base.metadata.create_all(engine)
+from Db.connection import engine, Base
+from Db.models import User
+from routes.user import router as user_router
+from daily_digest import daily_news_digest_graph
 
+# Load env
+load_dotenv()
 
-
-
-def decide_router(state: dict) -> str:
-    """
-    Routing logic after DecideNode.
-    """
-    if not state["selectedArticles"]:
-        return "END"
-    return "DIGEST"
-
-
-graph_builder = StateGraph(AgentClass)
-#nodes
-graph_builder.add_node("entropic",entropicNode)
-graph_builder.add_node("youTube",youTubeNode)
-graph_builder.add_node("decesion",decesionNode)
-graph_builder.add_node("digest",digestNode)
-graph_builder.add_node("ranking",rankingNode)
-graph_builder.add_node("email",emailNode)
-#edges
-graph_builder.add_edge(START, "entropic")
-graph_builder.add_edge(START, "youTube")
-
-graph_builder.add_edge("entropic", "decesion")
-graph_builder.add_edge("youTube", "decesion")
-graph_builder.add_conditional_edges(
-    "decesion",
-    decide_router,
-    {
-        "DIGEST": "digest",
-        "END": END,
-    }
+# Logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
 )
-graph_builder.add_edge("digest", "ranking")
-graph_builder.add_edge("ranking", "email")
-graph_builder.add_edge("email", END)
+logger = logging.getLogger(__name__)
 
-graph=graph_builder.compile()
+# Create tables
+Base.metadata.create_all(bind=engine)
 
-initial_state:AgentClass={
-    "hours":0,
-    "top_n":5,
-    "articles":[],
-    "selectedArticles" :[],
-    "digests":[],
-    "digest_ranking":[]
-}
+# FastAPI app
+app = FastAPI(
+    title="AI Digest Backend",
+    description="Backend service for AI News Digest",
+    version="1.0.0"
+)
 
-final_state = None
+# Routes
+app.include_router(user_router, tags=["Users"])
 
-for state in graph.stream(initial_state, stream_mode="values"):
-    final_state = state
+# Health check
+@app.get("/")
+def health():
+    return {"status": "ok", "message": "AI Digest backend is running"}
 
-print(final_state["articles"])
-print("------------------------------------------------------------")
-print(final_state["selectedArticles"])
-print("------------------------------------------------------------")
-print(final_state["digests"])
-print("------------------------------------------------------------")
-print(final_state["digest_ranking"])
+# Manual trigger (dev only)
+@app.post("/run-daily")
+def run_daily(hours: int = 24, top_n: int = 10):
+    if os.getenv("ENV") == "production":
+        return {"error": "Endpoint disabled in production"}
+    
+    logger.info("Manual daily pipeline triggered")
+    return daily_news_digest_graph(hours=hours, top_n=top_n)

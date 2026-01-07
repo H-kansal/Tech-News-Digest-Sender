@@ -1,9 +1,43 @@
-from sqlalchemy import Column, String, Text, DateTime, UniqueConstraint, Integer, ForeignKey
+from sqlalchemy import Column, String, Text, DateTime, UniqueConstraint, Integer, ForeignKey, Boolean
 from datetime import datetime
 from Db.connection import Base
+import uuid
 
+class User(Base):
+    __tablename__ = "users"
 
+    id = Column(
+        String,
+        primary_key=True,
+        default=lambda: str(uuid.uuid4())
+    )
 
+    email = Column(
+        String,
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    # Whether user is currently receiving emails
+    is_active = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    # Whether user has verified their email
+    is_verified = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
 
 class Content(Base):
     __tablename__ = "content"

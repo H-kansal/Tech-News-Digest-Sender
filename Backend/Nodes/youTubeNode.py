@@ -5,7 +5,7 @@ from Db.insertArticle import store_article_with_chunks
 
 def youTubeNode(state:AgentClass):
 
-    videos=getYoutubeNews()
+    videos=getYoutubeNews(state["hours"])
     article_info=[]
     for video in videos:
         chunks=chunk_youtube_transcript(video.transcript)

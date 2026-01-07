@@ -4,7 +4,7 @@ from Helper.entropicChunks import chunk_text
 from Db.insertArticle import store_article_with_chunks
 
 def entropicNode(state:AgentClass)->AgentClass:
-    articles=getArticles()
+    articles=getArticles(state["hours"])
     
     article_info=[]
     for article in articles:

@@ -60,7 +60,10 @@ def url_to_markdown(url: str) -> Optional[str]:
     except Exception:
         return None
 
-def getArticles():
-    articles: List[AnthropicArticle] = get_articles(hours=144)
+
+
+def getArticles(hours: int = 144) -> List[AnthropicArticle]:
+    articles: List[AnthropicArticle] = get_articles(hours)
     print(len(articles))
     return articles
+

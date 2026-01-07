@@ -80,16 +80,17 @@ def digestNode(state:AgentClass):
 
         chunks = fetch_all_chunks_for_digest(db, content.id)
         print("digest", len(chunks))
-        chunk_summary=[]
-        for chunk in chunks:
+        chunk_summaries=[]
+        for idx, chunk in enumerate(chunks, start=1):
             result=chunkChain.invoke({"chunk":chunk})
-            chunk_summary.append(result.content)
+            chunk_summaries.append(f"{idx}. {result.content.strip()}")
             time.sleep(2)
         
-        if not chunk_summary:
+        if not chunk_summaries:
             continue
-        
-        result=finalChain.invoke({"chunks_summaries":chunk_summary})
+        joined_chunk_summaries = "\n".join(chunk_summaries)
+
+        result=finalChain.invoke({"chunks_summaries":joined_chunk_summaries})
         store_content_summary(article["guid"],result.summary,result.key_points)
         digests.append(
             {
@@ -101,4 +102,3 @@ def digestNode(state:AgentClass):
         )
 
     return {"digests":digests}
-        
