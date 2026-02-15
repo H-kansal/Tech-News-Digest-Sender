@@ -6,7 +6,7 @@ from Nodes.decesionNode import decesionNode
 from Nodes.digestNode import digestNode
 from Nodes.rankingNode import rankingNode
 from Nodes.emailNode import emailNode
-
+from Nodes.openAiNode import openAiNode
 
 
 def decide_router(state: dict) -> str:
@@ -26,10 +26,11 @@ graph_builder.add_node("decesion",decesionNode)
 graph_builder.add_node("digest",digestNode)
 graph_builder.add_node("ranking",rankingNode)
 graph_builder.add_node("email",emailNode)
+graph_builder.add_node("openAi",openAiNode)
 #edges
 graph_builder.add_edge(START, "entropic")
 graph_builder.add_edge(START, "youTube")
-
+graph_builder.add_edge(START,"openAi")
 graph_builder.add_edge("entropic", "decesion")
 graph_builder.add_edge("youTube", "decesion")
 graph_builder.add_conditional_edges(
@@ -68,3 +69,6 @@ def daily_news_digest_graph(hours:int=24,top_n:int=5):
     print(final_state["digest_ranking"])
 
     return final_state
+
+if __name__=="__main__":
+    daily_news_digest_graph(hours=24,top_n=5)

@@ -1,9 +1,11 @@
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 import feedparser
+import cloudscraper
 from docling.document_converter import DocumentConverter
 from pydantic import BaseModel
-
+import requests
+from bs4 import BeautifulSoup
 
 class OpenAIArticle(BaseModel):
     title: str
@@ -66,22 +68,42 @@ class OpenAIScraper:
         return articles
 
 
-    def url_to_markdown(self, url: str) -> Optional[str]:
+    # def url_to_markdown(self, url: str) -> Optional[str]:
+    #     try:
+    #         result = self.converter.convert(url)
+    #         return result.document.export_to_markdown()
+    #     except Exception:
+    #         return None
+
+
+
+
+def url_to_markdown(url: str):
         try:
-            result = self.converter.convert(url)
-            return result.document.export_to_markdown()
-        except Exception:
+            scraper = cloudscraper.create_scraper()
+            response = scraper.get(url)
+            soup = BeautifulSoup(response.text, "html.parser")
+
+            article_content = soup.find("article")
+            if not article_content:
+                return None
+
+            return article_content.get_text(separator="\n", strip=True)
+        except Exception as e:
+            print("Error:", e)
             return None
-    
-if __name__ == "__main__":
+
+def fetch_Articles(hours: int = 24):
     scraper = OpenAIScraper()
     articles: List[OpenAIArticle] = scraper.get_articles(hours=144)
-    markdowns = []
-    print(articles[:1])
-    for article in articles:
-        markdown = scraper.url_to_markdown(article.url)
-        print(markdown)
-        if markdown:
-            markdowns.append(markdown)
-            print(markdown)
-            print("-------------------------------------------------------------------------------------------")
+    # # print(articles)
+    # markdowns = []
+    # # print("articles:", articles)
+    # for article in articles:
+    #     markdown = scraper.url_to_markdown(article.url)
+    #     if markdown:
+    #         markdowns.append(markdown)
+    #         # print("markdown:", markdown)
+    # # print(markdowns)
+
+    return articles

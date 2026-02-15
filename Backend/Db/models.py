@@ -33,6 +33,26 @@ class User(Base):
         nullable=False
     )
 
+    # Token for email verification / re-subscribe
+    verification_token = Column(
+        String,
+        nullable=True,
+        index=True
+    )
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    updated_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+        nullable=False
+    )
+
     created_at = Column(
         DateTime,
         default=datetime.utcnow,

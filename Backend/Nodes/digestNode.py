@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 import time
 import os
 import json
+import asyncio
 load_dotenv()
 
 groq_api_key=os.getenv("GROQ_API_KEY")
@@ -102,3 +103,87 @@ def digestNode(state:AgentClass):
         )
 
     return {"digests":digests}
+
+
+
+
+# # Limit concurrent Groq calls
+# semaphore = asyncio.Semaphore(3)   # change 3 based on rate limit
+
+# async def digestNode(state: AgentClass):
+
+#     selected_articles = state['selectedArticles']
+
+#     chunkPromptTempelate = PromptTemplate.from_template(
+#         chunk_summary_prompt
+#     )
+
+#     finalPromptTempelate = PromptTemplate.from_template(
+#         final_summary_prompt
+#     )
+
+#     llm = ChatGroq(
+#         groq_api_key=groq_api_key,
+#         model="openai/gpt-oss-20b",
+#         temperature=0
+#     )
+
+#     structureChain = llm.with_structured_output(FinalDigestOutput)
+
+#     chunkChain = chunkPromptTempelate | llm
+#     finalChain = finalPromptTempelate | structureChain
+
+#     digests = []
+#     db = SessionLocal()
+#     async def summarize_chunk(idx, chunk):
+#         async with semaphore:
+#             result = await chunkChain.ainvoke({"chunk": chunk})
+#             return f"{idx}. {result.content.strip()}"
+
+#     for article in selected_articles:
+
+#         content = db.query(Content).filter(Content.guid == article["guid"]).first()
+#         if not content:
+#             print("digest: no content found for guid", article.get("guid"))
+#             continue
+
+#         chunks = fetch_all_chunks_for_digest(db, content.id)
+#         print("digest", len(chunks))
+
+#         if not chunks:
+#             continue
+
+#         # Create async tasks for chunks
+#         tasks = [
+#             summarize_chunk(idx, chunk)
+#             for idx, chunk in enumerate(chunks, start=1)
+#         ]
+
+#         # Controlled parallel execution
+#         chunk_summaries = await asyncio.gather(*tasks)
+
+#         joined_chunk_summaries = "\n".join(chunk_summaries)
+
+#         # Final summary (also protected by semaphore)
+#         async with semaphore:
+#             result = await finalChain.ainvoke(
+#                 {"chunks_summaries": joined_chunk_summaries}
+#             )
+
+#         store_content_summary(
+#             article["guid"],
+#             result.summary,
+#             result.key_points
+#         )
+
+#         digests.append(
+#             {
+#                 "articleId": article["guid"],
+#                 "digest": result.key_points,
+#                 "source": article["source"],
+#                 "published_at": article["published_at"]
+#             }
+#         )
+
+#     db.close()
+#     return {"digests": digests}

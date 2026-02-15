@@ -18,3 +18,5 @@ markdown
 streamlit
 fastapi
 uvicorn
+pydantic[email]
+cloudscraper

@@ -14,8 +14,11 @@ class AgentClass(TypedDict):
 
 class FinalDigestOutput(BaseModel):
     key_points: List[str] = Field(
+        default_factory=list,
         description="2–5 consolidated key takeaways."
     )
+
     summary: str = Field(
+        default="",
         description="One concise paragraph summarizing the entire article or video."
     )
