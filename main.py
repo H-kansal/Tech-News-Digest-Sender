@@ -7,6 +7,7 @@ from Db.connection import engine, Base
 from Db.models import User
 from routes.user import router as user_router
 from daily_digest import daily_news_digest_graph
+from uvicorn import run as app_run
 
 # Load env
 load_dotenv()
@@ -44,3 +45,6 @@ def run_daily(hours: int = 24, top_n: int = 10):
     
     logger.info("Manual daily pipeline triggered")
     return daily_news_digest_graph(hours=hours, top_n=top_n)
+
+if __name__ == "__main__":
+    app_run(app, host="0.0.0.0", port=8000)

@@ -1,6 +1,6 @@
 from sqlalchemy import Column, String, Text, DateTime, UniqueConstraint, Integer, ForeignKey, Boolean
 from datetime import datetime
-from Db.connection import Base
+from connection import Base
 import uuid
 
 class User(Base):
@@ -18,7 +18,7 @@ class User(Base):
         nullable=False,
         index=True
     )
-
+    
     # Whether user is currently receiving emails
     is_active = Column(
         Boolean,

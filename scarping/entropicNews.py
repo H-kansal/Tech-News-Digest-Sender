@@ -3,6 +3,9 @@ from typing import List, Optional
 import feedparser
 from docling.document_converter import DocumentConverter
 from pydantic import BaseModel
+import cloudscraper
+from bs4 import BeautifulSoup
+from markdownify import markdownify as md
 
 
 class AnthropicArticle(BaseModel):
@@ -53,6 +56,49 @@ def get_articles(hours: int = 144) -> List[AnthropicArticle]:
     
     return articles
 
+# def url_to_markdown(url: str) -> Optional[str]:
+#     try:
+#         scraper = cloudscraper.create_scraper(
+#             browser={
+#                 "browser": "chrome",
+#                 "platform": "windows",
+#                 "mobile": False
+#             }
+#         )
+
+#         headers = {
+#             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+#             "Accept-Language": "en-US,en;q=0.9",
+#         }
+
+#         response = scraper.get(url, headers=headers, timeout=15)
+
+#         if response.status_code != 200:
+#             print(f"Blocked or failed: {response.status_code}")
+#             return None
+
+#         soup = BeautifulSoup(response.text, "html.parser")
+
+#         # Try extracting main article content
+#         article = soup.find("article")
+
+#         if not article:
+#             # fallback: try main tag
+#             article = soup.find("main")
+
+#         if not article:
+#             print("No article content found")
+#             return None
+
+#         # Convert HTML to markdown
+#         markdown_content = md(str(article))
+
+#         return markdown_content.strip()
+
+#     except Exception as e:
+#         print("Error in scraping:", e)
+#         return None
+
 def url_to_markdown(url: str) -> Optional[str]:
     try:
         result = converter.convert(url)
@@ -66,4 +112,3 @@ def getArticles(hours: int = 144) -> List[AnthropicArticle]:
     articles: List[AnthropicArticle] = get_articles(hours)
     print(len(articles))
     return articles
-

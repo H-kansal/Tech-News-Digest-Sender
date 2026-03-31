@@ -7,7 +7,6 @@ langchain_core
 langchain_huggingface
 langchain_groq
 langgraph
-langchain
 feedparser 
 pydantic 
 docling
@@ -20,3 +19,5 @@ fastapi
 uvicorn
 pydantic[email]
 cloudscraper
+markdownify
+langsmith

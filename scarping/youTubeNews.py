@@ -112,9 +112,10 @@ def scrape_channel_videos(
 # -----------------------------
 
 def getYoutubeNews(hours: int = 168) -> List[ChannelVideo]:
-    CHANNEL_ID = "UClXAalunTPaX1YV185DWUeg"  # example channel
-    videos = scrape_channel_videos(CHANNEL_ID, hours)
-
+    CHANNEL_IDS = ["UClXAalunTPaX1YV185DWUeg","UCKelCK4ZaO6HeEI1KQjqzWA"]
+    for CHANNEL_ID in CHANNEL_IDS:
+        videos = scrape_channel_videos(CHANNEL_ID, hours)
+    
     print(f"Fetched {len(videos)} videos\n")    
     
     return videos

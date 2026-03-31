@@ -13,7 +13,7 @@ class EmailRequest(BaseModel):
 
 
 @router.post("/signup")
-def signup(req: EmailRequest, background_tasks: BackgroundTasks):
+def signup(req: EmailRequest):
     session = SessionLocal()
 
     user = session.query(User).filter(User.email == req.email).first()
@@ -35,13 +35,13 @@ def signup(req: EmailRequest, background_tasks: BackgroundTasks):
     session.commit()
     session.close()
 
-    background_tasks.add_task(
-        send_verification_email,
-        req.email,
-        token
-    )
+    # background_tasks.add_task(
+    #     send_verification_email,
+    #     req.email,
+    #     token
+    # )
 
-    return {"message": "Signup successful. Verification email sent.", "is_active": user.is_active}
+    return {"message": "Signup successful. Verification email sent.", "is_active": user.is_active,"email":user.email}
 
 
 # -------------------- VERIFY / SUBSCRIBE --------------------
@@ -72,17 +72,25 @@ def verify(token: str):
 def unsubscribe(req: EmailRequest):
     session = SessionLocal()
     email = req.email.strip().lower()
+
     user = session.query(User).filter(User.email == email).first()
+
     if not user:
         session.close()
         raise HTTPException(status_code=404, detail="User not found")
 
     user.is_active = False
-
     session.commit()
+
+    # Store value before closing session
+    is_active = user.is_active
+
     session.close()
-    
-    return {"message": "Unsubscribed successfully"}
+
+    return {
+        "message": "Unsubscribed successfully",
+        "is_active": is_active
+    }
 
 
 
@@ -91,34 +99,49 @@ def unsubscribe(req: EmailRequest):
 def subscribe(req: EmailRequest, background_tasks: BackgroundTasks):
     session = SessionLocal()
 
-    user = session.query(User).filter(User.email == req.email).first()
+    try:
+        email = req.email.strip().lower()
 
-    if not user:
-        session.close()
-        raise HTTPException(status_code=404, detail="User not found. Please sign up first.")
+        user = session.query(User).filter(User.email == email).first()
 
-    if user.is_active:
-        session.close()
-        return {"message": "Already subscribed"}
+        if not user:
+            raise HTTPException(
+                status_code=404,
+                detail="User not found. Please sign up first."
+            )
 
-    # If user was verified earlier, just activate
-    if user.is_verified:
-        user.is_active = True
+        # Already subscribed
+        if user.is_active:
+            return {
+                "message": "Already subscribed",
+                "is_active": True
+            }
+
+        # If already verified → just reactivate
+        if user.is_verified:
+            user.is_active = True
+            session.commit()
+
+            return {
+                "message": "Subscription reactivated",
+                "is_active": True
+            }
+
+        # Not verified → resend verification
+        token = str(uuid.uuid4())
+        user.verification_token = token
         session.commit()
+
+        # background_tasks.add_task(
+        #     send_verification_email,
+        #     email,
+        #     token
+        # )
+
+        return {
+            "message": "Verification email resent. Please verify to subscribe.",
+            "is_active": False
+        }
+
+    finally:
         session.close()
-        return {"message": "Subscription reactivated"}
-
-    # User not verified → resend verification email
-    token = str(uuid.uuid4())
-    user.verification_token = token
-
-    session.commit()
-    session.close()
-
-    # background_tasks.add_task(
-    #     send_verification_email,
-    #     req.email,
-    #     token
-    # )
-
-    return {"message": "Verification email resent. Please verify to subscribe."}

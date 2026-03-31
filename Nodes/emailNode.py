@@ -47,4 +47,5 @@ def emailNode(state: AgentClass):
     users = fetch_active_users()
     for user in users:
         send_daily_email({"name":user.email.split("@")[0]},ranked_articles,user.email,subject="Daily AI News Digest")
+        print("Email sent to:",user.email)
     return state

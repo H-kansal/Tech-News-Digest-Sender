@@ -4,3 +4,4 @@ venv/
 *.pyc
 .DS_Store
 chroma_db/
+temp.txt

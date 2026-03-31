@@ -5,6 +5,7 @@ from Db.connection import SessionLocal
 from Db.fetchChunk import fetch_all_chunks_for_digest
 from Db.models import Content
 from Db.insertSummary import store_content_summary
+from langsmith import traceable
 from dotenv import load_dotenv
 import time
 import os
@@ -12,9 +13,10 @@ import json
 import asyncio
 load_dotenv()
 
-groq_api_key=os.getenv("GROQ_API_KEY")
-
+from Helper.LLM import getLLM
+llm=getLLM()
 chunk_summary_prompt="""
+
 You are an AI assistant summarizing part of an AI-related article.
 
 Summarize the following text chunk clearly and concisely.
@@ -53,7 +55,7 @@ chunks_summaries:
 {chunks_summaries}
 """
 
-
+@traceable(name="digestNode")
 def digestNode(state:AgentClass):
     selected_articles=state['selectedArticles']
 
@@ -64,7 +66,6 @@ def digestNode(state:AgentClass):
     finalPromptTempelate=PromptTemplate.from_template(
         final_summary_prompt
     )
-    llm=ChatGroq(groq_api_key=groq_api_key,model="openai/gpt-oss-20b",temperature=0)
     structureChain=llm.with_structured_output(FinalDigestOutput)
     
     chunkChain=chunkPromptTempelate | llm
@@ -91,8 +92,17 @@ def digestNode(state:AgentClass):
             continue
         joined_chunk_summaries = "\n".join(chunk_summaries)
 
-        result=finalChain.invoke({"chunks_summaries":joined_chunk_summaries})
-        store_content_summary(article["guid"],result.summary,result.key_points)
+        # result=finalChain.invoke({"chunks_summaries":joined_chunk_summaries})
+        # store_content_summary(article["guid"],result.summary,result.key_points)
+
+        result = finalChain.invoke({"chunks_summaries": joined_chunk_summaries})
+
+        store_content_summary(
+            article["guid"],
+            result.summary,
+            result.key_points
+        )
+
         digests.append(
             {
                 "articleId":article["guid"],

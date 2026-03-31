@@ -6,18 +6,18 @@ from langchain_core.prompts import PromptTemplate
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from langsmith import traceable
 import html as html_escape
 import markdown
 import json
 
-load_dotenv()
 
 groq_api_key = os.getenv("GROQ_API_KEY")
 email = os.getenv("MY_EMAIL")
 password = os.getenv("APP_PASSWORD")
 
-llm=ChatGroq(groq_api_key=groq_api_key,model="openai/gpt-oss-20b",temperature=0)
-
+from Helper.LLM import getLLM
+llm=getLLM()
 
 EMAIL_INTRO_PROMPT = """
     You are an expert email writer specializing in creating engaging,
@@ -49,7 +49,7 @@ EMAIL_INTRO_PROMPT = """
 """
 
 
-
+@traceable(name="generate_email_introduction")
 def generate_email_introduction(user_profile, ranked_articles):
     name = user_profile.get("name", "there")
     current_date = datetime.now().strftime("%B %d, %Y")

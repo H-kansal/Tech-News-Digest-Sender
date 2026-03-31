@@ -7,7 +7,16 @@ from Nodes.digestNode import digestNode
 from Nodes.rankingNode import rankingNode
 from Nodes.emailNode import emailNode
 from Nodes.openAiNode import openAiNode
+from dotenv import load_dotenv
+from Db.deleteData import delete_all_data
 
+
+import os
+load_dotenv()
+
+LANGCHAIN_API_KEY=os.getenv("LANGCHAIN_API_KEY")
+LANGCHAIN_TRACING_V2=os.getenv("LANGCHAIN_TRACING_V2")
+LANGCHAIN_PROJECT=os.getenv("LANGCHAIN_PROJECT")
 
 def decide_router(state: dict) -> str:
     """
@@ -59,6 +68,8 @@ def daily_news_digest_graph(hours:int=24,top_n:int=5):
     final_state = None
     for state in graph.stream(initial_state, stream_mode="values"):
         final_state = state
+    
+    delete_all_data() #This is for delete all data from DB so that we can start fresh and Db is also light
 
     print(final_state["articles"])
     print("------------------------------------------------------------")
@@ -71,4 +82,4 @@ def daily_news_digest_graph(hours:int=24,top_n:int=5):
     return final_state
 
 if __name__=="__main__":
-    daily_news_digest_graph(hours=24,top_n=5)
+    daily_news_digest_graph(hours=96,top_n=5)
