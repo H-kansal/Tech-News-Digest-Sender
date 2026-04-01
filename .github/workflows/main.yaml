@@ -108,24 +108,7 @@ jobs:
           echo "URI=${{ secrets.AWS_ECR_LOGIN_URI }}"
           echo "REPO=${{ secrets.ECR_REPOSITORY_NAME }}"
 
-      # - name: Run New Container
-      #   run: |
-      #     docker run -d -p 80:8000 \
-      #     --restart always \
-      #     --name news-sender \
-      #     -e GROQ_API_KEY=${{ secrets.GROQ_API_KEY }} \
-      #     -e MY_EMAIL=${{ secrets.MY_EMAIL }} \
-      #     -e APP_PASSWORD=${{ secrets.APP_PASSWORD }} \
-      #     -e ENV=${{ secrets.ENV }} \
-      #     -e LANGCHAIN_API_KEY=${{ secrets.LANGCHAIN_API_KEY }} \
-      #     -e LANGCHAIN_TRACING_V2=${{ secrets.LANGCHAIN_TRACING_V2 }} \
-      #     -e LANGCHAIN_PROJECT="${{ secrets.LANGCHAIN_PROJECT }}" \
-      #     -v chroma_data:/app/db \
-      #     ${{ secrets.AWS_ECR_LOGIN_URI }}/${{ secrets.ECR_REPOSITORY_NAME }}:latest
       - name: Run New Container
-        env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
         run: |
           docker run -d -p 80:8000 \
           --restart always \
@@ -138,6 +121,24 @@ jobs:
           -e LANGCHAIN_TRACING_V2=${{ secrets.LANGCHAIN_TRACING_V2 }} \
           -e LANGCHAIN_PROJECT="${{ secrets.LANGCHAIN_PROJECT }}" \
           -v chroma_data:/app/db \
-          $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          ${{ secrets.AWS_ECR_LOGIN_URI }}/${{ secrets.ECR_REPOSITORY_NAME }}:latest
+
+      # - name: Run New Container
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
+      #   run: |
+      #     docker run -d -p 80:8000 \
+      #     --restart always \
+      #     --name news-sender \
+      #     -e GROQ_API_KEY=${{ secrets.GROQ_API_KEY }} \
+      #     -e MY_EMAIL=${{ secrets.MY_EMAIL }} \
+      #     -e APP_PASSWORD=${{ secrets.APP_PASSWORD }} \
+      #     -e ENV=${{ secrets.ENV }} \
+      #     -e LANGCHAIN_API_KEY=${{ secrets.LANGCHAIN_API_KEY }} \
+      #     -e LANGCHAIN_TRACING_V2=${{ secrets.LANGCHAIN_TRACING_V2 }} \
+      #     -e LANGCHAIN_PROJECT="${{ secrets.LANGCHAIN_PROJECT }}" \
+      #     -v chroma_data:/app/db \
+      #     $ECR_REGISTRY/$ECR_REPOSITORY:latest
       - name: Cleanup Old Images
         run: docker system prune -f
