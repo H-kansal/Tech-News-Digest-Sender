@@ -139,7 +139,7 @@ jobs:
           -e LANGCHAIN_TRACING_V2=${{ secrets.LANGCHAIN_TRACING_V2 }} \
           -e LANGCHAIN_PROJECT="${{ secrets.LANGCHAIN_PROJECT }}" \
           -v chroma_data:/app/db \
-          $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          017118230313.dkr.ecr.eu-north-1.amazonaws.com/news-sender:latest
       - name: Cleanup Old Images
         run: docker system prune -f
 
