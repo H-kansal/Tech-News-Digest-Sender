@@ -126,7 +126,7 @@ jobs:
       - name: Run New Container
         run: |
           docker run -d -p 80:8000 \
-          --restart always \
+          --restart unless-stopped \
           --name news-sender \
           -e GROQ_API_KEY="${{ secrets.GROQ_API_KEY }}" \
           -e MY_EMAIL="${{ secrets.MY_EMAIL }}" \
