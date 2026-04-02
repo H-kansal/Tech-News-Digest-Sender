@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from Db.connection import SessionLocal
-from models import User, Content, ContentChunk, ContentSummary
+from Db.models import User, Content, ContentChunk, ContentSummary
 
 
 def delete_all_data():
