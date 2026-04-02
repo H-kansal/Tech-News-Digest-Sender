@@ -1,6 +1,6 @@
 from sqlalchemy import Column, String, Text, DateTime, UniqueConstraint, Integer, ForeignKey, Boolean
 from datetime import datetime
-from connection import Base
+from Db.connection import Base
 import uuid
 
 class User(Base):

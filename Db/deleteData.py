@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from connection import SessionLocal
+from Db.connection import SessionLocal
 from models import User, Content, ContentChunk, ContentSummary
 
 
