@@ -20,6 +20,6 @@ def rankingNode(state: AgentClass) -> AgentClass:
             "source":digest["source"],
         })
 
-        digest_ranking.append({"articleId":digest["articleId"],"score":score})
+        digest_ranking.append({"articleId":digest["articleId"],"score":float(score)})
     
     return {"digest_ranking":digest_ranking[:top_n]}

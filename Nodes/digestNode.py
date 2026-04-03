@@ -96,13 +96,13 @@ def digestNode(state:AgentClass):
         # store_content_summary(article["guid"],result.summary,result.key_points)
 
         result = finalChain.invoke({"chunks_summaries": joined_chunk_summaries})
-
+        time.sleep(2)
         store_content_summary(
             article["guid"],
             result.summary,
             result.key_points
         )
-
+        
         digests.append(
             {
                 "articleId":article["guid"],
